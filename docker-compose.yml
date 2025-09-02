@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  relayer:
+    build: ./relayer-ws
+    environment:
+      - RELAYER_PORT=3001
+      - RELAYER_METRICS_PORT=9081
+      - HEARTBEAT_INTERVAL_MS=30000
+    ports:
+      - "3001:3001"
+      - "9081:9081"
+
+  user:
+    build: ./user-ws
+    environment:
+      - USER_WS_PORT=8080
+      - USER_WS_METRICS_PORT=9080
+      - HEARTBEAT_INTERVAL_MS=30000
+      - RELAYER_URL=ws://relayer:3001
+    ports:
+      - "8080:8080"
+      - "9080:9080"
+    depends_on:
+      - relayer
+
+
